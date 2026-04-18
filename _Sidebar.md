@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## WebShopX Wiki
 
 ### 中文
@@ -29,3 +30,6 @@
 - [Database Schema](./en-US-Database-Schema.md)
 - [Troubleshooting](./en-US-Troubleshooting.md)
 - [Development and Build](./en-US-Development-and-Build.md)
+=======
+01
+>>>>>>> 8e0e504859ba4c98e1883e70f9c0a34a4da7d407
