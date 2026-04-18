@@ -3,17 +3,16 @@
 ### 中文
 
 - [首页](./Home)
-- [概览](./zh-CN-Overview)
-- [安装与部署](./zh-CN-Installation-and-Deployment)
-- [配置参考](./zh-CN-Configuration-Reference)
-- [命令与权限](./zh-CN-Commands-and-Permissions)
-- [玩家使用指南](./zh-CN-Player-Guide)
-- [市场与定价系统](./zh-CN-Market-and-Pricing)
-- [后台管理指南](./zh-CN-Admin-Guide)
-- [API 参考](./zh-CN-API-Reference)
-- [数据库结构](./zh-CN-Database-Schema)
-- [故障排查](./zh-CN-Troubleshooting)
-- [开发与构建](./zh-CN-Development-and-Build)
+- [概览](./概览)
+- [安装与部署](./安装与部署)
+- [配置参考](./配置参考)
+- [命令与权限](./命令与权限)
+- [玩家使用指南](./玩家使用指南)
+- [市场与定价系统](./市场与定价系统)
+- [后台管理指南](./后台管理指南)
+- [API 参考](./API参考)
+- [数据库结构](./数据库结构)
+- [故障排查](./故障排查)
 
 ### English
 
@@ -28,4 +27,3 @@
 - [API Reference](./en-US-API-Reference)
 - [Database Schema](./en-US-Database-Schema)
 - [Troubleshooting](./en-US-Troubleshooting)
-- [Development and Build](./en-US-Development-and-Build)

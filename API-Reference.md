@@ -1,24 +1,24 @@
-# API 参考
+# API Reference
 
-[返回首页](./Home.md) | [English Version](./en-US-API-Reference.md)
+[Back to Home](./Home) | [中文版本](./API参考)
 
-> 基于当前 `EmbeddedWebServer` 路由实现整理。
+> Organized based on `EmbeddedWebServer` routes.
 
-## 1. 基础约定
+## 1. Base Conventions
 
-- 协议：HTTP（建议通过反向代理提供 HTTPS）
-- 内容类型：`application/json; charset=utf-8`
-- 鉴权头：`Authorization: Bearer <sessionToken>`
-- CORS：`Access-Control-Allow-Origin: *`
-- 允许方法：`GET, POST, OPTIONS`
+- Protocol: HTTP (HTTPS is recommended through reverse proxy)
+- Content type: `application/json; charset=utf-8`
+- Auth header: `Authorization: Bearer <sessionToken>`
+- CORS: `Access-Control-Allow-Origin: *`
+- Allowed methods: `GET, POST, OPTIONS`
 
-## 2. 统一响应格式
+## 2. Unified Response Format
 
-### 成功
+### Success
 
-- 各接口返回对象结构由业务字段决定。
+- Response object fields vary by business endpoint.
 
-### 失败
+### Failure
 
 ```json
 {
@@ -27,50 +27,50 @@
 }
 ```
 
-常见状态码：
+Common status codes:
 
-- `200`：成功
-- `400`：业务/参数错误
-- `404`：静态资源或路由不存在
-- `405`：方法不允许
-- `500`：服务端异常
+- `200`: success
+- `400`: business/parameter error
+- `404`: static asset or route not found
+- `405`: method not allowed
+- `500`: server-side exception
 
-## 3. 鉴权说明
+## 3. Authentication Notes
 
-- 普通登录：`/api/auth/login`
-- 后台登录：`/api/admin/auth/login`
-- 绝大多数受保护接口要求 Bearer token。
-- 少数接口允许将 `sessionToken` 放在 JSON body（不推荐）。
+- Player login: `/api/auth/login`
+- Admin login: `/api/admin/auth/login`
+- Most protected endpoints require Bearer token.
+- A few endpoints allow `sessionToken` in JSON body (not recommended).
 
-## 4. 公共与玩家 API
+## 4. Public and Player APIs
 
-## 4.1 健康检查
+### 4.1 Health Check
 
 - `GET /health`
 
-## 4.2 认证
+### 4.2 Authentication
 
 - `POST /api/auth/login`
   - body: `identifier`, `password`
 - `GET /api/auth/me`
 - `POST /api/auth/logout`
 
-## 4.3 钱包
+### 4.3 Wallet
 
 - `GET /api/wallet`
 - `GET /api/wallet/ledger?limit=20`
 - `POST /api/wallet/exchange`
   - body: `fromCurrency`, `toCurrency`, `amount`, `idempotencyKey?`
 
-## 4.4 兑换码
+### 4.4 Redeem Codes
 
 - `POST /api/redeem/use`
   - body: `code`
 
-## 4.5 商品与订单
+### 4.5 Products and Orders
 
 - `GET /api/products`
-  - 可匿名；登录后会附带个人限购信息
+  - Anonymous access allowed; after login it includes personal purchase-limit info.
 - `POST /api/orders`
   - body: `productId`, `quantity`, `deliveryMode?`, `idempotencyKey?`
 - `GET /api/orders/list?limit=30&cursor=<id>`
@@ -78,15 +78,15 @@
   - body: `orderNo`
 - `GET /api/orders/policy`
 
-## 4.6 元信息
+### 4.6 Meta Info
 
 - `GET /api/meta/currency`
 - `GET /api/meta/materials`
 
-## 4.7 市场
+### 4.7 Market
 
 - `GET /api/market/listings`
-  - query 常用：
+  - Common query params:
     - `mine=true`
     - `limit`
     - `sort`, `order`
@@ -108,53 +108,53 @@
 - `POST /api/market/remark`
   - body: `listingId`, `remark?`
 - `POST /api/market/settings`
-  - 核心 body 字段：
+  - Core body fields:
     - `listingId`, `price`, `currency`, `remark?`
     - `supplyBatchSize?`, `supplyMaxStock?`
     - `tradeMode?`
-    - 动态定价字段：`dynamicPricingEnabled?`, `dynamicAlgorithm?`, `dynamicParamsJson?`, `dynamicBasePrice?`, `dynamicFloorPrice?`, `dynamicCapPrice?`, `dynamicPriceStep?`
-    - 拍卖字段：`auctionAlgorithm?`, `auctionParamsJson?`, `auctionStartPrice?`, `auctionMinIncrement?`, `auctionEndAt?`
+    - Dynamic pricing fields: `dynamicPricingEnabled?`, `dynamicAlgorithm?`, `dynamicParamsJson?`, `dynamicBasePrice?`, `dynamicFloorPrice?`, `dynamicCapPrice?`, `dynamicPriceStep?`
+    - Auction fields: `auctionAlgorithm?`, `auctionParamsJson?`, `auctionStartPrice?`, `auctionMinIncrement?`, `auctionEndAt?`
 - `POST /api/market/supply/refresh`
   - body: `listingId`
 
-## 5. 后台 API
+## 5. Admin APIs
 
-## 5.1 后台认证
+### 5.1 Admin Authentication
 
 - `POST /api/admin/auth/login`
 - `GET /api/admin/auth/me`
 - `POST /api/admin/auth/logout`
 
-## 5.2 兑换码管理（`REDEEM_MANAGE`）
+### 5.2 Redeem Code Management (`REDEEM_MANAGE`)
 
 - `POST /api/admin/redeem/create`
 - `GET /api/admin/redeem/list`
 
-## 5.3 商品管理（`PRODUCT_MANAGE`）
+### 5.3 Product Management (`PRODUCT_MANAGE`)
 
 - `GET /api/admin/products/list`
 - `POST /api/admin/products/upsert`
-  - 设置零价商品需要 `PRODUCT_ZERO_PRICE`
+  - Creating zero-price product requires `PRODUCT_ZERO_PRICE`
 - `POST /api/admin/products/active`
 - `POST /api/admin/products/reset-limit`
 - `POST /api/admin/group-buy/consume`
 
-## 5.4 订单管理（`ORDER_VIEW`）
+### 5.4 Order Management (`ORDER_VIEW`)
 
 - `GET /api/admin/orders/list`
 
-## 5.5 经济管理（`ECONOMY_MANAGE`）
+### 5.5 Economy Management (`ECONOMY_MANAGE`)
 
 - `GET /api/admin/economy/settings`
 - `POST /api/admin/economy/exchange`
 - `POST /api/admin/economy/market`
 
-## 5.6 市场管理（`MARKET_MANAGE`）
+### 5.6 Market Management (`MARKET_MANAGE`)
 
 - `GET /api/admin/market/listings`
 - `POST /api/admin/market/unlist`
 
-## 5.7 用户支持（`USER_SUPPORT`）
+### 5.7 User Support (`USER_SUPPORT`)
 
 - `GET /api/admin/users/lookup`
 - `GET /api/admin/users/list`
@@ -163,20 +163,20 @@
 - `POST /api/admin/users/logout`
 - `POST /api/admin/users/wallet-adjust`
 
-## 5.8 审计（`AUDIT_VIEW`）
+### 5.8 Audit (`AUDIT_VIEW`)
 
 - `GET /api/admin/audit/list`
 
-## 5.9 管理员管理（仅超级管理员）
+### 5.9 Admin User Management (Super Admin Only)
 
 - `GET /api/admin/admin-users/meta`
 - `GET /api/admin/admin-users/list`
 - `POST /api/admin/admin-users/upsert`
 - `POST /api/admin/admin-users/active`
 
-## 6. 请求示例
+## 6. Request Examples
 
-### 6.1 登录
+### 6.1 Login
 
 ```http
 POST /api/auth/login
@@ -188,7 +188,7 @@ Content-Type: application/json
 }
 ```
 
-### 6.2 下单
+### 6.2 Create Order
 
 ```http
 POST /api/orders
@@ -202,7 +202,7 @@ Content-Type: application/json
 }
 ```
 
-### 6.3 市场竞拍
+### 6.3 Market Bid
 
 ```http
 POST /api/market/bid
@@ -216,8 +216,8 @@ Content-Type: application/json
 }
 ```
 
-## 7. 相关文档
+## 7. Related Docs
 
-- [后台管理指南](./zh-CN-Admin-Guide.md)
-- [市场与定价系统](./zh-CN-Market-and-Pricing.md)
-- [数据库结构](./zh-CN-Database-Schema.md)
+- [Admin Guide](./en-US-Admin-Guide)
+- [Market and Pricing](./en-US-Market-and-Pricing)
+- [Database Schema](./en-US-Database-Schema)
