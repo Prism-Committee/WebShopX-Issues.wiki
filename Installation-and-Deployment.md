@@ -16,8 +16,8 @@
 
 ## Pre-Deployment Checklist
 
-1. Database is installed. Recommended: MariaDB (https://mariadb.org/download/)
-2. WebShopX plugin is downloaded: https://modrinth.com/plugin/webshopx
+1. Database is installed. Recommended: MariaDB: https://mariadb.org/download/
+2. WebShopX plugin is downloaded
 3. Database schema, username, and password are prepared (example):
 
 ```yaml
