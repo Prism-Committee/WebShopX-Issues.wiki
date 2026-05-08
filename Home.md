@@ -1,5 +1,9 @@
 # WebShopX Wiki
 
+> [!WARNING]
+> Wiki 已迁移至 https://docs.akihito.dpdns.org/category/webshopx/ ，当前 Wiki 不再更新，并将弃用。
+> This wiki has moved to https://docs.akihito.dpdns.org/category/webshopx/ . It is no longer updated and will be deprecated soon.
+
 [中文文档入口](./概览) | [English Docs Entry](./en-US-Overview)
 
 WebShopX 是一个面向 Paper / Spigot 服务器的 Web 商店插件，整合了官方商城、玩家市场、钱包、订单流转、发货和后台管理。  

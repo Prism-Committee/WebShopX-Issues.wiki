@@ -1,3 +1,7 @@
+> [!WARNING]
+> Wiki 已迁移至 https://docs.akihito.dpdns.org/category/webshopx/ ，当前 Wiki 不再更新，并将弃用。
+> This wiki has moved to https://docs.akihito.dpdns.org/category/webshopx/ . It is no longer updated and will be deprecated soon.
+
 ## WebShopX Wiki
 
 ### 中文
